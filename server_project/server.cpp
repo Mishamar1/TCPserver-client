@@ -1,5 +1,6 @@
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#include <sys/epoll.h>
 #include <sys/socket.h>
 #include <unistd.h>
 
@@ -163,7 +164,7 @@ class Server {
         this->runing = true;
     }
 
-    void run() {
+    void run() {  // передалеть под epoll
         while (this->runing) {
             struct sockaddr_in clientAddress{};
             socklen_t clientAddressLen = sizeof(clientAddress);
