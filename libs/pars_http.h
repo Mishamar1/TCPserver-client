@@ -5,7 +5,10 @@
 #include <map>
 #include <string>
 
+#define EVENTS_MAX 10000
+
 namespace HTTP21 {
+
 struct HTTPrequest {
     std::string metod;                                // метод запроса
     std::string url;                                  // url сайта
