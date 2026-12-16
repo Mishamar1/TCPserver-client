@@ -41,7 +41,7 @@ void handle_client(int epfd, int client_fd, std::map<int, Command>& client_buf) 
 
     // errno = 0;
 
-    Command command;
+    // Command command;
 
     while (true) {
         char buf[1024];
@@ -56,7 +56,8 @@ void handle_client(int epfd, int client_fd, std::map<int, Command>& client_buf) 
             if (errno == EAGAIN) {
                 std::cout << "Данных для чтения больше нет. <EAGEIN> парсинг данных остановлен. Ожидаем "
                              "новых данных от клиента # "
-                          << bytes << std::endl;
+                          << client_fd << std::endl;
+                clfd_close(epfd, client_fd);
                 return;
             }
             if (bytes == 0) {
@@ -212,7 +213,7 @@ class Server {
                     ev.events = EPOLLIN;
                     epoll_ctl(epfd, EPOLL_CTL_ADD, clientSock, &ev);
                     // handle_client(epfd, clientSock);
-                    client_buf[clientSock];
+                    client_buf[clientSock].commandType = "";
                 } else {
                     // старая клиентура
                     std::cout << "Старый клиент прислал сообщение! # " << events[i].data.fd << std::endl;
